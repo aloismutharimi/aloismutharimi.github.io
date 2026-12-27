@@ -1,78 +1,645 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alois Mutharimi — Portfolio</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: #0b1a2e;
-            color: #e8edf2;
-            line-height: 1.6;
-            padding: 2rem 1.5rem;
-            max-width: 720px;
-            margin: 0 auto;
-        }
-        h1 { font-size: 2rem; margin-bottom: 0.3rem; color: #fff; }
-        .tagline { color: #94a3b8; margin-bottom: 2.5rem; }
-        h2 { font-size: 1.1rem; color: #fff; margin: 2rem 0 0.8rem; }
-        .project {
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 12px;
-            padding: 1rem 1.2rem;
-            margin-bottom: 0.8rem;
-        }
-        .project a { color: #4a8bb7; text-decoration: none; font-weight: 600; }
-        .project a:hover { text-decoration: underline; }
-        .project p { color: #94a3b8; font-size: 0.9rem; margin-top: 0.3rem; }
-        .links a {
-            color: #4a8bb7;
-            margin-right: 1rem;
-            text-decoration: none;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alois Mutharimi | Data Analyst & AI Automation</title>
+  <meta name="description" content="Data Analyst & Founder of Sayari Software Solutions. Building live dashboards, data pipelines, and automated reporting tools for Kenyan businesses.">
+  <style>
+    :root {
+      --bg-main: #0a0f1c;
+      --bg-card: #111827;
+      --bg-card-hover: #162033;
+      --border: #1f2d44;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --badge-bg: #1e293b;
+      --badge-text: #cbd5e1;
+      --green: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 0 20px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 60px 0 80px;
+    }
+
+    /* --- HERO SECTION --- */
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 2.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+
+    .tagline {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 720px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #0a0f1c;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-card-hover);
+      border-color: var(--accent);
+    }
+
+    .tech-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 50px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tech-badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    /* --- SECTION HEADINGS --- */
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    .section-block {
+      margin-bottom: 56px;
+    }
+
+    /* --- PROJECT CARDS --- */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 720px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .project-card.featured {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .project-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      background-color: var(--bg-card-hover);
+    }
+
+    .card-top {
+      margin-bottom: 16px;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .project-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .project-desc {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+    }
+
+    .project-stat {
+      font-size: 0.85rem;
+      color: var(--green);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .card-links {
+      display: flex;
+      gap: 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .card-links a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .card-links a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    /* --- SERVICES SECTION --- */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 720px) {
+      .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .service-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .service-card h3 {
+      font-size: 1rem;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .service-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* --- FOOTER / CTA --- */
+    .cta-box {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .cta-box h2 {
+      margin-bottom: 10px;
+    }
+
+    .cta-box p {
+      color: var(--text-muted);
+      max-width: 520px;
+      margin: 0 auto 20px;
+    }
+
+    footer {
+      margin-top: 60px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+  </style>
 </head>
 <body>
-    <h1>Alois Mutharimi</h1>
-    <p class="tagline">Building practical tools that solve actual problems. Based in Nairobi, Kenya</p>
 
-    <h2>Projects</h2>
+  <div class="container">
 
-    <div class="project">
-    <a href="school_tracker.html">School Fees & Results Tracker</a>
-    <p>CLI tool for small schools — stores payments, balances, and exam scores in JSON, then generates ranked term reports with arrears flags.</p>
-    <p class="project-links">
-        <a href="school_tracker.html">Case study →</a>
-        <a href="https://github.com/aloismutharimi/school_tracker-sys">Source</a>
-    </p>
+    <!-- HERO -->
+    <header>
+      <span class="eyebrow">Sayari Software Solutions · Nairobi, Kenya</span>
+      <h1>Alois Mutharimi</h1>
+      <p class="tagline">
+        Data Analyst & AI Automation Builder. I turn messy business data into 
+        <strong>live, interactive dashboards</strong> and automated reporting tools that save hours and uncover hidden revenue.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#featured" class="btn btn-primary">View Live Dashboards</a>
+        <a href="mailto:sayarisoftware.solutions@gmail.com?subject=Project%20Inquiry" class="btn btn-secondary">Email Me</a>
+        <a href="https://github.com/aloismutharimi" target="_blank" rel="noopener" class="btn btn-secondary">GitHub Profile</a>
+      </div>
+
+      <div class="tech-strip">
+        <span class="tech-badge">Python</span>
+        <span class="tech-badge">Pandas</span>
+        <span class="tech-badge">SQL & SQLite</span>
+        <span class="tech-badge">Streamlit</span>
+        <span class="tech-badge">Plotly</span>
+        <span class="tech-badge">Matplotlib / Seaborn</span>
+        <span class="tech-badge">Openpyxl (Excel)</span>
+        <span class="tech-badge">REST APIs</span>
+        <span class="tech-badge">Git</span>
+      </div>
+    </header>
+
+    <!-- FEATURED LIVE DASHBOARDS -->
+    <section id="featured" class="section-block">
+      <h2>⭐ Featured Live Dashboards</h2>
+      <p class="section-sub">Click any live demo to interact with real, deployed Streamlit applications.</p>
+
+      <div class="projects-grid">
+
+        <!-- B2B Sales Dashboard -->
+        <div class="project-card featured">
+          <div class="card-top">
+            <div class="card-tags">
+              <span class="tag">Streamlit</span>
+              <span class="tag">Plotly</span>
+              <span class="tag">Business Intelligence</span>
+            </div>
+            <h3 class="project-title">📊 B2B Sales & Profitability Dashboard</h3>
+            <p class="project-desc">
+              Analyzed 5,000 invoice lines for a Kenyan wholesale distributor. Tracks revenue, profit margins, category performance, top customers, and late-shipment bottlenecks in real time.
+            </p>
+            <div class="project-stat">Uncovered 28.5% profit margin & flagged 44.3% late shipments</div>
+          </div>
+          <div class="card-links">
+            <a href="https://b2b-sales-dashboard.streamlit.app/" target="_blank" rel="noopener">Live Demo →</a>
+            <a href="https://github.com/aloismutharimi/b2b-sales-dashboard" target="_blank" rel="noopener">Source Code →</a>
+          </div>
+        </div>
+
+        <!-- Kenya Voter Projection -->
+        <div class="project-card">
+          <div class="card-top">
+            <div class="card-tags">
+              <span class="tag">Streamlit</span>
+              <span class="tag">GIS Map</span>
+              <span class="tag">Data Cleaning</span>
+            </div>
+            <h3 class="project-title">🗳️ Kenya Voter Projection (2017–2027)</h3>
+            <p class="project-desc">
+              Extracted 10 years of official IEBC voter PDFs across 290 constituencies, cleaned them, and built an interactive GIS map projecting 2027 growth.
+            </p>
+            <div class="project-stat">Projected national electorate to cross 25 Million by 2027</div>
+          </div>
+          <div class="card-links">
+            <a href="https://2027-votes-projection.streamlit.app/" target="_blank" rel="noopener">Live Demo →</a>
+            <a href="https://github.com/aloismutharimi/2027-votes-projection" target="_blank" rel="noopener">Source Code →</a>
+          </div>
+        </div>
+
+        <!-- Retail Inventory Dashboard -->
+        <div class="project-card">
+          <div class="card-top">
+            <div class="card-tags">
+              <span class="tag">Streamlit</span>
+              <span class="tag">Operations</span>
+            </div>
+            <h3 class="project-title">📦 Retail Inventory Tracker</h3>
+            <p class="project-desc">
+              Tracks stock levels across 20 products, compares current stock vs. reorder thresholds, highlights urgent items in red, and calculates 30-day sales velocity.
+            </p>
+            <div class="project-stat">Instant visual alerts for below-minimum stock</div>
+          </div>
+          <div class="card-links">
+            <a href="https://inventory-dashboard1.streamlit.app/" target="_blank" rel="noopener">Live Demo →</a>
+            <a href="https://github.com/aloismutharimi/inventory-dashboard" target="_blank" rel="noopener">Source Code →</a>
+          </div>
+        </div>
+
+        <!-- Teacher Attendance Portal -->
+        <div class="project-card">
+          <div class="card-top">
+            <div class="card-tags">
+              <span class="tag">Streamlit</span>
+              <span class="tag">EdTech</span>
+            </div>
+            <h3 class="project-title">🏫 School Attendance & Teacher Portal</h3>
+            <p class="project-desc">
+              Interactive school dashboard allowing teachers to upload attendance CSVs, filter by class and date range, and view percentage trends with one-click CSV export.
+            </p>
+            <div class="project-stat">Built for non-technical school administrators</div>
+          </div>
+          <div class="card-links">
+            <a href="https://school-attendance-dashboard.streamlit.app/" target="_blank" rel="noopener">Live Demo →</a>
+            <a href="https://github.com/aloismutharimi/school-attendance-dashboard" target="_blank" rel="noopener">Source Code →</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- DATA ENGINEERING & AUTOMATION -->
+    <section class="section-block">
+      <h2>🛠️ Data Engineering & Automation Pipelines</h2>
+      <p class="section-sub">Backend Python pipelines that clean messy data, automate SQL reports, and generate client-ready Excel files.</p>
+
+      <div class="projects-grid">
+
+        <!-- Messy Data Cleaning Pipeline -->
+        <div class="project-card">
+          <div class="card-top">
+            <div class="card-tags">
+              <span class="tag">Pandas</span>
+              <span class="tag">Data Quality</span>
+            </div>
+            <h3 class="project-title">🧹 Messy Data Cleaning Pipeline</h3>
+            <p class="project-desc">
+              A reusable Python pipeline that rescues corrupted CSV data: fixes mixed date formats, spelling errors, missing quantities, and reverse-engineers revenue math.
+            </p>
+            <div class="project-stat">Rescued 515+ missing values using business logic imputation</div>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/aloismutharimi/messy-data-pipeline" target="_blank" rel="noopener">Source Code →</a>
+          </div>
+        </div>
+
+        <!-- B2B Excel Report Automation -->
+        <div class="project-card">
+          <div class="card-top">
+            <div class="card-tags">
+              <span class="tag">Openpyxl</span>
+              <span class="tag">Excel Integration & Automation</span>
+            </div>
+            <h3 class="project-title">📑 Automated Formatted Excel Report</h3>
+            <p class="project-desc">
+              Consolidates multi-sheet payment ledgers (Mpesa, Card, Cash), calculates KPIs, styles executive headers, and embeds a custom bar chart directly into Excel.
+            </p>
+            <div class="project-stat">Generates client-ready Excel reports in 2 seconds</div>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/aloismutharimi/excel-integration" target="_blank" rel="noopener">Source Code →</a>
+          </div>
+        </div>
+
+        <!-- SQLite Distributor Reporting -->
+        <div class="project-card">
+          <div class="card-top">
+            <div class="card-tags">
+              <span class="tag">SQLite</span>
+              <span class="tag">SQL Window Functions</span>
+            </div>
+            <h3 class="project-title">🗄️ Distributor SQL Reporting Suite</h3>
+            <p class="project-desc">
+              Relational SQLite database and automated SQL reporting scripts using JOINs, HAVING filters, and Window Functions (`ROW_NUMBER`, `LAG`) for sales trends.
+            </p>
+            <div class="project-stat">Automated weekly Monday reports & top-performer queries</div>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/aloismutharimi/nairobi-distributor-sql" target="_blank" rel="noopener">Source Code →</a>
+          </div>
+        </div>
+
+        <!-- Retail KPI Summary -->
+        <div class="project-card">
+          <div class="card-top">
+            <div class="card-tags">
+              <span class="tag">Pandas</span>
+              <span class="tag">Business KPIs</span>
+            </div>
+            <h3 class="project-title">📈 Retail KPI & Period Comparison Script</h3>
+            <p class="project-desc">
+              Localized to Kenyan Shillings (KES) and Mpesa/Card/Cash payment channels. Compares two periods and auto-writes plain-language operational insights.
+            </p>
+            <div class="project-stat">Identified basket-value shift behind revenue drop</div>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/aloismutharimi/kpis-and-metrics" target="_blank" rel="noopener">Source Code →</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CLI TOOLS & EXPERIMENTS -->
+    <section class="section-block">
+      <h2>🧪 CLI Tools & Early Experiments</h2>
+      <p class="section-sub">Command-line utilities, API integrations, and analytical notebooks.</p>
+
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <div class="card-top">
+            <div class="card-tags">
+              <span class="tag">Python CLI</span>
+              <span class="tag">REST APIs</span>
+            </div>
+            <h3 class="project-title">📈 Market Pulse CLI</h3>
+            <p class="project-desc">
+              Fetches live crypto prices from CoinGecko, converts to fiat (KES/USD/EUR) via ExchangeRate.host, saves JSON snapshots, and handles all network errors gracefully.
+            </p>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/aloismutharimi/market-pulse" target="_blank" rel="noopener">Source Code →</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="card-top">
+            <div class="card-tags">
+              <span class="tag">Pandas</span>
+              <span class="tag">Statistical Analysis</span>
+            </div>
+            <h3 class="project-title">🏫 Kisumu Education Data Cleaning & Analysis</h3>
+            <p class="project-desc">
+              Merged messy school attendance and infrastructure datasets, resolved naming mismatches and duplicates, and proved a 0.95 correlation between classrooms and attendance.
+            </p>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/aloismutharimi/kisumu-schools-analysis" target="_blank" rel="noopener">Source Code →</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="card-top">
+            <div class="card-tags">
+              <span class="tag">Python</span>
+              <span class="tag">SACCO Finance</span>
+            </div>
+            <h3 class="project-title">🏦 SACCO Loan Repayment Analysis</h3>
+            <p class="project-desc">
+              Analyzed 2023 loan cohorts to determine quarterly repayment rates within 90 days, visualized distributions, and delivered an executive summary.
+            </p>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/aloismutharimi/sacco-loan-portfolio-analysis" target="_blank" rel="noopener">Source Code →</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="card-top">
+            <div class="card-tags">
+              <span class="tag">JavaScript</span>
+              <span class="tag">HTML/CSS</span>
+            </div>
+            <h3 class="project-title">🌤️ City Weather & Country Dashboard</h3>
+            <p class="project-desc">
+              Single-file web dashboard combining OpenWeatherMap and countries.dev APIs, complete with 3-day forecast, country panel, and graceful error handling.
+            </p>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/aloismutharimi/city-weather-dashboard" target="_blank" rel="noopener">Source Code →</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section-block">
+      <h2>💼 What I Build for Clients</h2>
+      <p class="section-sub">Custom software solutions through Sayari Software Solutions.</p>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <h3>📊 Live Interactive Dashboards</h3>
+          <p>Mobile-friendly Streamlit & Plotly dashboards that turn your Excel sheets into real-time web apps.</p>
+        </div>
+        <div class="service-card">
+          <h3>🤖 Excel & Report Automation</h3>
+          <p>Python scripts that clean data, calculate KPIs, style sheets, and embed charts automatically.</p>
+        </div>
+        <div class="service-card">
+          <h3>🧹 Data Cleaning & SQL Pipelines</h3>
+          <p>Rescue corrupted spreadsheets, merge multi-sheet ledgers, and build reliable SQLite reporting databases.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <div class="cta-box">
+      <h2>Have messy data or a manual reporting headache?</h2>
+      <p>Let's turn your spreadsheets into a clean, automated tool that saves you hours every week.</p>
+      <a href="mailto:sayarisoftware.solutions@gmail.com?subject=Dashboard%20%26%20Automation%20Inquiry" class="btn btn-primary">Email: sayarisoftware.solutions@gmail.com</a>
     </div>
-    <div class="project">
-    <a href="smp-coach.html">SMP Coach</a>
-    <p>Daily performance tracker with ML-powered coaching. Runs entirely in the browser — no server, no sign-up.</p>
-    <p class="project-links">
-        <a href="smp_coach-mini.html">Try it →</a>
-        <a href="https://github.com/aloismutharimi/smp-coach_mini-project">Source</a>
-    </p>
-    </div>
 
-    <div class="project">
-    <a href="api_dashboard.html">API Dashboard</a>
-    <p>Pulls from three API endpoints and combines them into one formatted report with JSON export.</p>
-    </div>
+    <!-- FOOTER -->
+    <footer>
+      <div>© <span id="year"></span> Alois Mutharimi · Sayari Software Solutions</div>
+      <div class="footer-links">
+        <a href="https://github.com/aloismutharimi" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:sayarisoftware.solutions@gmail.com">Email</a>
+      </div>
+    </footer>
 
-    <div class="project">
-    <a href="data_analysis_report.html">Data Analysis Report</a>
-    <p>28-day fitness analysis with Pandas and NumPy — weekly breakdowns, protocol comparisons, trends.</p>
-</div>
+  </div>
 
-    <h2>Elsewhere</h2>
-    <div class="links">
-        <a href="https://github.com/aloismutharimi">GitHub</a>
-        <a href="https://x.com/crypticNATTY">X</a>
-        <a href="mailto:aloismutharimi@gmail.com">Email</a>
-    </div>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
